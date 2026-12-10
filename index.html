@@ -1,0 +1,466 @@
+<title>Curiosidades del viaje 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;700&display=swap">
+<style>
+/* Layout: una "parada del viaje" por mes con el color de su página del calendario: historia, quiz y reto, en una sola columna. */
+:root {
+  --ink: #1B1F6B;
+  --ink-soft: #4a4f8a;
+  --paper: #ffffff;
+  --line: rgba(27,31,107,.14);
+  --bg: #DDEBFF;
+  --accent: #2F54EB;
+  --hot: #FF2E7E;
+  --ok: #128a4a;
+  --bad: #c42b3c;
+  --display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  transition: background .3s ease;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-block: 24px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+nav.months { display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 2; }
+nav.months a {
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.55);
+}
+nav.months a[aria-current="page"] { background: var(--ink); color: #fff; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+header.month {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: 4px 18px;
+}
+.num {
+  font-family: var(--display);
+  font-size: clamp(88px, 22vw, 150px);
+  line-height: .8;
+  color: var(--accent);
+  grid-row: span 2;
+  pointer-events: none;
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(34px, 8vw, 54px);
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+}
+.sub { margin: 0; color: var(--ink-soft); font-size: 15px; }
+section.card {
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 10px 30px -20px rgba(27,31,107,.5);
+}
+section.card h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+.card .eyebrow { color: var(--hot); }
+.story p { margin: 0; max-width: 62ch; }
+.quiz ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.q { display: flex; flex-direction: column; gap: 8px; }
+.q .qt { font-weight: 700; }
+.q .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.q button {
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.q button:hover:not([disabled]) { border-color: var(--accent); }
+.q button[disabled] { cursor: default; }
+.q button.is-right { background: var(--ok); border-color: var(--ok); color: #fff; }
+.q button.is-wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
+.q .why { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.score { font-weight: 700; color: var(--accent); }
+.reset {
+  align-self: flex-start;
+  font: inherit;
+  font-size: 14px;
+  background: none;
+  border: 0;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+.challenge ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; max-width: 62ch; }
+.challenge .need { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.done { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-top: 4px; }
+.done input { width: 22px; height: 22px; accent-color: var(--accent); }
+footer { font-size: 13px; color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Calendario familiar 2027 · La parada del mes</div>
+  <nav class="months" id="months" aria-label="Meses"></nav>
+
+  <header class="month">
+    <div class="num" id="num">01</div>
+    <h1 id="country">Japón</h1>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <section class="card story">
+    <div class="eyebrow">La historia del mes</div>
+    <h2 id="storyTitle"></h2>
+    <div id="storyBody"></div>
+  </section>
+
+  <section class="card quiz">
+    <div class="eyebrow">Quiz familiar</div>
+    <h2>¿Cuánto sabéis de <span id="quizCountry"></span>?</h2>
+    <ol id="quiz"></ol>
+    <div class="score" id="score" aria-live="polite"></div>
+    <button class="reset" id="reset" type="button">Volver a empezar el quiz</button>
+  </section>
+
+  <section class="card challenge">
+    <div class="eyebrow">Reto para hacer juntos</div>
+    <h2 id="chTitle"></h2>
+    <p class="need" id="chNeed"></p>
+    <ol id="chSteps"></ol>
+    <label class="done"><input type="checkbox" id="chDone"> ¡Reto cumplido!</label>
+  </section>
+
+  <footer>Brooklyn, Dana y Brey aprueban este viaje. Si algún dato no os cuadra, buscadlo juntos: también es parte del juego.</footer>
+</div>
+
+<script>
+const MONTHS = [
+ { slug:"enero", name:"Enero", country:"Japón", bg:"#DDEBFF", accent:"#2F54EB", hot:"#FF2E7E",
+   story:{ title:"Así empieza el año en Japón", body:[
+    "En Japón el Año Nuevo, Shōgatsu, es la fiesta más importante. Antes de que acabe diciembre, las familias limpian la casa a fondo para empezar el año sin polvo ni cosas pendientes.",
+    "En Nochevieja se cenan unos fideos largos llamados toshikoshi soba, que desean una vida larga. A medianoche, las campanas de los templos budistas suenan 108 veces, una por cada uno de los 108 deseos y defectos que, según el budismo, tenemos las personas.",
+    "Los primeros días de enero la gente visita un templo o santuario para pedir buena suerte. Los niños reciben otoshidama, dinero en sobres decorados, y todo el mundo espera las tarjetas de felicitación, que correos se encarga de repartir justo el 1 de enero."
+   ]},
+   quiz:[
+    {q:"¿Cuántas veces suenan las campanas de los templos en Nochevieja?", o:["12","108","365"], a:1, why:"108, una por cada deseo o defecto humano según el budismo."},
+    {q:"¿Qué se cena en Nochevieja para tener una vida larga?", o:["Fideos soba","Sushi","Doce uvas"], a:0, why:"Los toshikoshi soba: fideos largos, vida larga."},
+    {q:"¿Cómo se llama el dinero que reciben los niños en Año Nuevo?", o:["Origami","Otoshidama","Sakura"], a:1, why:"Otoshidama, en sobres decorados."},
+    {q:"¿Qué significa Nihon, el nombre de Japón en japonés?", o:["Tierra de islas","Origen del sol","Montaña sagrada"], a:1, why:"Por eso a Japón lo llaman el país del sol naciente."},
+    {q:"¿Cuál es la montaña más alta de Japón?", o:["El Everest","El monte Fuji","El monte Aso"], a:1, why:"El Fuji mide 3.776 metros."}
+   ],
+   challenge:{"title":"Noche de karaoke","need":"Necesitáis: la tele o el móvil con YouTube (buscad el nombre de la canción + «karaoke»), algo que haga de micrófono y unos snacks.","steps":["El karaoke se inventó en Japón en los años 70. La palabra significa «orquesta vacía»: la música la pone la máquina y la voz la ponéis vosotros.","Cada uno elige en secreto tres canciones que el otro tendrá que cantar. Vale ser malvado, pero con cariño.","Por turnos, cantad las canciones que os han tocado. El que escucha puntúa del 1 al 10 la voz, el baile y la actitud.","Ronda final: un dúo elegido entre los dos. Quien sume más puntos elige la cena del sábado, y Brooklyn, Dana y Brey pueden hacer de público."]}},
+ { slug:"febrero", name:"Febrero", country:"Italia", bg:"#FFE0EC", accent:"#E6007E", hot:"#2F54EB",
+   story:{ title:"El carnaval de las máscaras", body:[
+    "Hace siglos, en Venecia, ponerse una máscara servía para algo más que divertirse: con la cara tapada nadie sabía si eras rico o pobre, y todo el mundo podía mezclarse por las calles durante el carnaval.",
+    "Había tantas máscaras que los artesanos que las fabricaban, los mascareri, tenían su propio gremio. Algunas son muy conocidas: la bauta, blanca y con forma de mentón ancho, o la del médico de la peste, con un pico larguísimo.",
+    "El carnaval termina el martes antes del Miércoles de Ceniza. En 2027 cae en febrero, así que este mes Venecia se llena de disfraces, góndolas y desfiles."
+   ]},
+   quiz:[
+    {q:"¿Cómo se mueve la gente por Venecia?", o:["En coche","En barco y andando","En metro"], a:1, why:"En Venecia no hay coches: hay canales."},
+    {q:"¿De qué ciudad es la pizza?", o:["Nápoles","Milán","Roma"], a:0, why:"La pizza moderna nació en Nápoles."},
+    {q:"¿Qué volcán sepultó la ciudad de Pompeya?", o:["El Etna","El Vesubio","El Teide"], a:1, why:"El Vesubio, en el año 79."},
+    {q:"¿Qué país está dentro de la ciudad de Roma?", o:["Mónaco","El Vaticano","Andorra"], a:1, why:"El Vaticano, el país más pequeño del mundo."},
+    {q:"¿Quién pintó la Mona Lisa?", o:["Leonardo da Vinci","Miguel Ángel","Picasso"], a:0, why:"Leonardo da Vinci, que también fue inventor."}
+   ],
+   challenge:{"title":"Partida de scopa","need":"Necesitáis: una baraja española de 40 cartas (sin ochos ni nueves) y papel para apuntar.","steps":["La scopa es el juego de cartas más popular de Italia y se juega con una baraja como la española. Repartid 3 cartas a cada uno y poned 4 boca arriba en la mesa.","Por turnos, jugad una carta: si vale lo mismo que una de la mesa, o que la suma de varias, os las lleváis. Si no, se queda en la mesa. Sota vale 8, caballo 9 y rey 10.","Si al llevaros cartas dejáis la mesa vacía, eso es una «scopa» y vale un punto. Cuando se acaben las cartas de la mano, repartid 3 más.","Al final se suma un punto por tener más cartas, otro por más oros, otro por el siete de oros y otro por más sietes. Jugad a 11 puntos."]}},
+ { slug:"marzo", name:"Marzo", country:"Perú", bg:"#E4F9D2", accent:"#1FAA59", hot:"#FF2E7E",
+   story:{ title:"La ciudad escondida en las nubes", body:[
+    "Machu Picchu se construyó en el siglo XV, en lo alto de una montaña de los Andes, a unos 2.400 metros. Fue obra de los incas, probablemente para el emperador Pachacútec.",
+    "Los incas encajaban las piedras con tanta precisión que no necesitaban cemento. Así los muros se mueven un poco con los terremotos y luego vuelven a su sitio.",
+    "Los conquistadores españoles nunca la encontraron. Los campesinos de la zona sí la conocían, y en 1911 guiaron hasta ella al explorador Hiram Bingham, que la dio a conocer al resto del mundo."
+   ]},
+   quiz:[
+    {q:"¿Qué pueblo construyó Machu Picchu?", o:["Los mayas","Los incas","Los aztecas"], a:1, why:"Los incas, en el siglo XV."},
+    {q:"¿Cómo guardaban los incas sus cuentas, si no escribían?", o:["Con cuerdas con nudos","Con tablillas de barro","Con pinturas en cuevas"], a:0, why:"Se llamaban quipus."},
+    {q:"¿Qué animal NO vive en los Andes?", o:["La llama","La alpaca","El canguro"], a:2, why:"El canguro vive en Australia."},
+    {q:"¿Con qué se marina el ceviche?", o:["Con vinagre","Con zumo de lima","Con aceite"], a:1, why:"El ácido de la lima «cocina» el pescado."},
+    {q:"¿Cómo se llama la moneda de Perú?", o:["Peso","Sol","Real"], a:1, why:"El sol, igual que el astro que adoraban los incas."}
+   ],
+   challenge:{"title":"El quipu de los hábitos","need":"Necesitáis: una cuerda gruesa y dos cordones o lanas de colores.","steps":["Los incas llevaban sus cuentas con nudos. Elegid cada uno un hábito que queráis cuidar este mes: caminar, leer, no mirar el móvil en la cena…","Atad a la cuerda un cordón para cada uno y colgadla cerca del calendario.","Cada día que cumpláis vuestro hábito, haced un nudo en vuestro cordón.","A final de mes contad los nudos. Quien tenga menos prepara la cena del ganador."]}},
+ { slug:"abril", name:"Abril", country:"Brasil", bg:"#FFF3B0", accent:"#FF6A1A", hot:"#2F54EB",
+   story:{ title:"El río que se traga el mar", body:[
+    "El Amazonas es el río que más agua lleva del mundo. Cuando desemboca en el océano Atlántico, su agua dulce se adentra kilómetros en el mar.",
+    "En algunas épocas del año pasa lo contrario: la marea sube con tanta fuerza que forma una ola enorme que remonta el río durante kilómetros. Los indígenas la llaman pororoca, que significa algo así como «gran estruendo», y hay surfistas que la cabalgan.",
+    "En sus aguas viven delfines rosados, los botos, y nenúfares gigantes, las Victoria amazonica, con hojas de más de dos metros."
+   ]},
+   quiz:[
+    {q:"¿Qué idioma se habla en Brasil?", o:["Español","Portugués","Brasileño"], a:1, why:"Es el único país de América con el portugués como lengua oficial."},
+    {q:"¿Cuántos Mundiales de fútbol ha ganado Brasil?", o:["3","5","7"], a:1, why:"Cinco, más que ningún otro país."},
+    {q:"¿Cuál es la capital de Brasil?", o:["Río de Janeiro","São Paulo","Brasilia"], a:2, why:"Brasilia, inaugurada en 1960."},
+    {q:"¿Cómo se llama la ola que remonta el Amazonas?", o:["Pororoca","Tsunami","Samba"], a:0, why:"La pororoca puede recorrer muchos kilómetros río arriba."},
+    {q:"¿Cuál es el baile más famoso de Brasil?", o:["El tango","La samba","El flamenco"], a:1, why:"La samba es la reina del carnaval de Río."}
+   ],
+   challenge:{"title":"Limonada suíça y samba en el salón","need":"Necesitáis: limas, leche condensada, azúcar, hielo y una batidora; y un hueco libre en el salón.","steps":["Batid 2 limas en trozos (con piel) con 1 litro de agua fría, azúcar al gusto y hielo, solo unos segundos para que no amargue.","Colad y añadid 3 o 4 cucharadas de leche condensada. Volved a batir: es la «limonada suíça», muy típica en Brasil.","Buscad un vídeo de «samba paso básico» y aprended juntos el primer paso.","Poned una lista de samba y bossa nova y bailad al menos una canción entera."]}},
+ { slug:"mayo", name:"Mayo", country:"México", bg:"#F3E1FF", accent:"#8A2BE2", hot:"#FF2E7E",
+   story:{ title:"Cuando el chocolate era dinero", body:[
+    "Mucho antes de que existieran las tabletas, los pueblos de México y Centroamérica ya cultivaban cacao. Los aztecas lo tomaban como bebida, amarga, espumosa y a veces con chile.",
+    "Las semillas de cacao valían tanto que se usaban como moneda: con ellas se podía pagar comida o ropa en el mercado.",
+    "En el siglo XVI el cacao llegó a España. Aquí empezaron a endulzarlo con azúcar, y así nació el chocolate que conocemos. La propia palabra viene del náhuatl, la lengua de los aztecas."
+   ]},
+   quiz:[
+    {q:"¿Para qué usaban los aztecas las semillas de cacao, además de beberlo?", o:["Como moneda","Para pintar","Como juguetes"], a:0, why:"Con cacao se pagaba en los mercados."},
+    {q:"¿Sobre qué se construyó Tenochtitlan, la actual Ciudad de México?", o:["Un desierto","Un lago","Una montaña"], a:1, why:"Sobre el lago de Texcoco."},
+    {q:"¿Qué puede hacer el ajolote?", o:["Volar","Regenerar partes de su cuerpo","Respirar fuego"], a:1, why:"Puede regenerar patas e incluso partes del corazón."},
+    {q:"¿Dónde está la pirámide más grande del mundo por volumen?", o:["Egipto","México","Perú"], a:1, why:"Es la Gran Pirámide de Cholula."},
+    {q:"¿Cuándo se celebra el Día de Muertos?", o:["1 y 2 de noviembre","5 de mayo","31 de octubre"], a:0, why:"Con altares, velas y flores de cempasúchil."}
+   ],
+   challenge:{"title":"Noche de lotería mexicana","need":"Necesitáis: cartas de lotería mexicana (se pueden imprimir gratis buscando «lotería mexicana imprimible»), legumbres secas como fichas y algo para picar.","steps":["Imprimid las tablas y las 54 cartas. Cada uno elige una tabla.","Por turnos, uno «canta» las cartas leyendo el nombre o inventando una pista graciosa.","Marcad con una alubia cada imagen que salga en vuestra tabla. Gana quien complete antes la tabla.","Apostad algo: el que pierda se encarga de una tarea de casa durante la semana."]}},
+ { slug:"junio", name:"Junio", country:"Argentina", bg:"#D6F5F2", accent:"#00A6A6", hot:"#FF5A1F",
+   story:{ title:"El glaciar que se mueve", body:[
+    "En la Patagonia argentina está el glaciar Perito Moreno, una lengua de hielo de unos 5 kilómetros de ancho cuyo frente se eleva unos 60 metros sobre el agua del lago.",
+    "Aunque parezca quieto, avanza cerca de dos metros al día. Por eso de vez en cuando se desprenden bloques de hielo enormes que caen al lago con un estruendo.",
+    "Cuando aquí empieza el verano, en Argentina empieza el invierno: en junio, el sur del país se cubre de nieve."
+   ]},
+   quiz:[
+    {q:"¿Cuál es la montaña más alta de América?", o:["El Aconcagua","El Everest","El Kilimanjaro"], a:0, why:"El Aconcagua, de 6.961 metros."},
+    {q:"¿Con qué se bebe el mate?", o:["Con pajita de papel","Con una bombilla","Con cuchara"], a:1, why:"La bombilla es una pajita de metal con filtro."},
+    {q:"Si en España es verano, en Argentina es…", o:["Verano","Invierno","Primavera"], a:1, why:"Está en el hemisferio sur: las estaciones van al revés."},
+    {q:"¿Qué baile nació en Buenos Aires?", o:["El tango","La salsa","La samba"], a:0, why:"A finales del siglo XIX."},
+    {q:"¿Quién creó a Mafalda?", o:["Quino","Messi","Borges"], a:0, why:"El dibujante Quino, en los años 60."}
+   ],
+   challenge:{"title":"Vuestra tira cómica","need":"Necesitáis: folios, lápiz, rotulador negro y unos cuantos ejemplos de tiras de Mafalda (se encuentran fácilmente).","steps":["Mafalda, la niña que hacía preguntas incómodas sobre el mundo, la creó el dibujante argentino Quino. Leed juntos unas cuantas tiras.","Dividid un folio en cuatro viñetas. Cada uno hace su propia tira sobre la vida en casa: vosotros, Brooklyn, Dana y Brey.","No hace falta saber dibujar: con monigotes y buenos diálogos basta. La gracia está en la última viñeta.","Intercambiad las tiras, elegid la mejor y pegadla junto al calendario."]}},
+ { slug:"julio", name:"Julio", country:"Grecia", bg:"#FFE3D3", accent:"#FF4F2E", hot:"#2F54EB",
+   story:{ title:"Los primeros Juegos Olímpicos", body:[
+    "Hace casi 2.800 años, en el año 776 antes de Cristo, se celebraron los primeros Juegos Olímpicos de los que hay registro, en Olimpia, en honor al dios Zeus. Se repetían cada cuatro años.",
+    "Durante los Juegos se declaraba una tregua para que los atletas y el público pudieran viajar seguros. Los ganadores no recibían medallas, sino una corona de ramas de olivo.",
+    "Los Juegos dejaron de celebrarse en la Antigüedad y volvieron en 1896, en Atenas, gracias al francés Pierre de Coubertin."
+   ]},
+   quiz:[
+    {q:"¿Qué premio recibían los ganadores olímpicos en la antigua Grecia?", o:["Una medalla de oro","Una corona de olivo","Un saco de monedas"], a:1, why:"Una corona hecha con ramas de olivo."},
+    {q:"¿En honor a qué dios se celebraban los Juegos?", o:["Zeus","Poseidón","Hades"], a:0, why:"Zeus, el rey de los dioses."},
+    {q:"¿Dónde se celebraron los primeros Juegos modernos?", o:["París, 1900","Atenas, 1896","Londres, 1908"], a:1, why:"En Atenas, para recordar su origen griego."},
+    {q:"¿De dónde viene la palabra «alfabeto»?", o:["De alfa y beta","Del latín","Del árabe"], a:0, why:"Son las dos primeras letras del alfabeto griego."},
+    {q:"¿Cuál es la isla más grande de Grecia?", o:["Santorini","Creta","Rodas"], a:1, why:"Creta, en el sur del mar Egeo."}
+   ],
+   challenge:{"title":"Cena de meze y sirtaki","need":"Necesitáis: tzatziki, hummus, aceitunas, feta, pan de pita, tomate y pepino; y café soluble para un frappé.","steps":["Montad una mesa de meze: muchos platos pequeños para compartir, a ser posible en la terraza o junto a una ventana.","Haced un frappé griego: café soluble, azúcar y un poco de agua batidos hasta hacer espuma, y después agua fría y hielo.","Buscad un vídeo para aprender los pasos básicos del sirtaki, el baile de Zorba el griego.","Bailadlo al final de la cena, empezando muy despacio y acelerando con la música."]}},
+ { slug:"agosto", name:"Agosto", country:"Tailandia", bg:"#D4F1FF", accent:"#0077FF", hot:"#FF2E7E",
+   story:{ title:"El país de los elefantes", body:[
+    "El elefante es el animal nacional de Tailandia y aparece en templos, banderas antiguas y leyendas. Los elefantes blancos eran tan especiales que se consideraban propiedad del rey.",
+    "Durante siglos los elefantes trabajaron transportando troncos en los bosques. Cuando se prohibió la tala, en 1989, muchos se quedaron sin trabajo, y hoy hay santuarios donde viven rescatados.",
+    "Son animales muy inteligentes: se reconocen en un espejo y su trompa tiene decenas de miles de músculos, tantos que pueden coger desde un tronco hasta un cacahuete."
+   ]},
+   quiz:[
+    {q:"¿Cuál es el animal nacional de Tailandia?", o:["El tigre","El elefante","El panda"], a:1, why:"El elefante asiático."},
+    {q:"¿Cómo se llamaba antes Tailandia?", o:["Siam","Persia","Birmania"], a:0, why:"Siam; de ahí viene el gato siamés."},
+    {q:"¿Cómo se saluda en Tailandia?", o:["Con dos besos","Juntando las manos e inclinándose","Chocando los puños"], a:1, why:"Ese saludo se llama wai."},
+    {q:"¿Cómo se celebra el Año Nuevo tailandés?", o:["Con guerras de agua","Con nieve","Con hogueras"], a:0, why:"Es la fiesta de Songkran, en abril."},
+    {q:"¿Por qué es famoso el durián?", o:["Por ser azul","Por su olor muy fuerte","Por ser picante"], a:1, why:"Huele tanto que está prohibido en algunos hoteles y transportes."}
+   ],
+   challenge:{"title":"Loy Krathong: soltar y pedir","need":"Necesitáis: rodajas de pan duro, hojas grandes o corcho, flores, papel y un recipiente grande con agua (o la bañera).","steps":["En la fiesta de Loy Krathong se ponen a flotar barquitas para dejar atrás lo malo y pedir algo bueno.","Escribid cada uno en un papel algo que queráis dejar atrás y, en otro, un deseo para lo que queda de año.","Haced una barquita con una base que flote, decoradla con hojas y flores y poned el deseo encima. El otro papel, a la basura.","Ponedlas a flotar, mirad cuál llega más lejos y acompañadlo de té tailandés frío con leche."]}},
+ { slug:"septiembre", name:"Septiembre", country:"Alemania", bg:"#FFF0C9", accent:"#E68A00", hot:"#FF2E7E",
+   story:{ title:"Los hermanos que guardaban cuentos", body:[
+    "Jacob y Wilhelm Grimm eran dos hermanos alemanes que estudiaban el idioma. Para conocerlo mejor, empezaron a apuntar los cuentos que la gente contaba de memoria.",
+    "En 1812 publicaron su primera colección, Cuentos para la infancia y el hogar, con historias como Blancanieves, Hansel y Gretel o Caperucita Roja. Las versiones originales eran bastante más oscuras que las de las películas.",
+    "Hoy existe en Alemania una Ruta de los Cuentos de Hadas, de unos 600 kilómetros, que pasa por pueblos y castillos que aparecen en esas historias y termina en Bremen, la ciudad de los Músicos de Bremen."
+   ]},
+   quiz:[
+    {q:"¿Qué cuento NO es de los hermanos Grimm?", o:["Blancanieves","Hansel y Gretel","Pinocho"], a:2, why:"Pinocho es italiano, de Carlo Collodi."},
+    {q:"¿Quién inventó la imprenta moderna?", o:["Gutenberg","Einstein","Beethoven"], a:0, why:"Johannes Gutenberg, hacia 1450."},
+    {q:"¿En qué año cayó el muro de Berlín?", o:["1945","1989","2000"], a:1, why:"El 9 de noviembre de 1989."},
+    {q:"¿Qué castillo inspiró el de la Bella Durmiente de Disney?", o:["Neuschwanstein","Versalles","Windsor"], a:0, why:"Está en Baviera."},
+    {q:"¿Qué significa «Kindergarten»?", o:["Jardín de niños","Casa de juegos","Escuela grande"], a:0, why:"Kinder son niños y Garten, jardín."}
+   ],
+   challenge:{"title":"Tarde de juegos de mesa alemanes","need":"Necesitáis: un juego de mesa (si no tenéis, hay juegos para dos que se imprimen gratis buscando «print and play para dos») y pretzels.","steps":["Alemania es el país de los juegos de mesa modernos: Catan o Carcassonne nacieron allí y cada año se celebra en Essen una de las ferias de juegos más grandes del mundo.","Elegid un juego que tengáis o imprimid uno gratuito para dos.","Jugad al mejor de tres partidas con pretzels de merienda.","El que gane elige el país que más le ha gustado hasta ahora del año."]}},
+ { slug:"octubre", name:"Octubre", country:"EE. UU.", bg:"#FFE1CC", accent:"#E8590C", hot:"#8A2BE2",
+   story:{ title:"De dónde viene Halloween", body:[
+    "Halloween viene de una antigua fiesta celta de Irlanda y Escocia, Samhain, que marcaba el final de la cosecha y el comienzo del invierno. Se creía que esa noche el mundo de los vivos y el de los espíritus estaban más cerca.",
+    "En Irlanda se tallaban caras en nabos para ahuyentar a los malos espíritus. En el siglo XIX muchos irlandeses emigraron a Estados Unidos y allí descubrieron que las calabazas eran mucho más fáciles de vaciar.",
+    "La costumbre de ir de casa en casa diciendo «trick or treat» se hizo popular en Estados Unidos en el siglo XX y desde allí se ha extendido por todo el mundo."
+   ]},
+   quiz:[
+    {q:"¿Qué se tallaba en Irlanda antes de usar calabazas?", o:["Nabos","Sandías","Patatas"], a:0, why:"Nabos y otras raíces."},
+    {q:"¿De qué fiesta antigua viene Halloween?", o:["Samhain","Carnaval","San Juan"], a:0, why:"Una fiesta celta del final de la cosecha."},
+    {q:"¿Cuántos estados tiene Estados Unidos?", o:["48","50","52"], a:1, why:"Una estrella por cada uno en la bandera."},
+    {q:"¿Quién fue la primera persona en pisar la Luna?", o:["Neil Armstrong","Yuri Gagarin","Buzz Lightyear"], a:0, why:"En 1969, con la misión Apolo 11."},
+    {q:"¿Qué monumento regaló Francia a Estados Unidos?", o:["La Estatua de la Libertad","El Golden Gate","La Casa Blanca"], a:0, why:"Llegó en barco, desmontada en piezas."}
+   ],
+   challenge:{"title":"Pub quiz americano","need":"Necesitáis: papel, bolígrafo y maíz para hacer palomitas.","steps":["Cada uno prepara en secreto 10 preguntas: 5 sobre Estados Unidos y 5 sobre películas de terror o de Halloween.","Haced palomitas en una cazuela con un poco de aceite y sal.","Por turnos, cada uno hace sus preguntas al otro como en un concurso de televisión.","Quien gane decide la peli de miedo de la noche."]}},
+ { slug:"noviembre", name:"Noviembre", country:"India", bg:"#EDE3FF", accent:"#5B3FD9", hot:"#FF2E7E",
+   story:{ title:"Diwali, la fiesta de las luces", body:[
+    "Diwali es una de las fiestas más importantes de la India. Se celebra entre octubre y noviembre, según la luna, y dura cinco días.",
+    "Las familias encienden pequeñas lámparas de barro con aceite, llamadas diyas, en puertas y ventanas. Celebran la victoria de la luz sobre la oscuridad y, en una de sus historias más conocidas, el regreso a casa del príncipe Rama.",
+    "Delante de las casas se dibujan en el suelo rangolis: diseños de colores hechos con polvos, arroz teñido o pétalos de flores, para dar la bienvenida a los invitados."
+   ]},
+   quiz:[
+    {q:"¿De qué es la fiesta de Diwali?", o:["De las luces","De los colores","Del agua"], a:0, why:"La de los colores es Holi."},
+    {q:"¿Dónde se dibujan los rangolis?", o:["En el suelo","En la cara","En la ropa"], a:0, why:"En la entrada de las casas."},
+    {q:"¿De qué juego indio viene el ajedrez?", o:["Chaturanga","Parchís","Dominó"], a:0, why:"El chaturanga tiene unos 1.500 años."},
+    {q:"¿Cuál es el animal nacional de la India?", o:["El tigre de Bengala","El elefante","La vaca"], a:0, why:"El tigre de Bengala."},
+    {q:"¿Qué número se desarrolló como cifra en la India?", o:["El cero","El 7","El pi"], a:0, why:"Luego los árabes lo trajeron a Europa."}
+   ],
+   challenge:{"title":"Chai casero y ajedrez","need":"Necesitáis: té negro, leche, canela, cardamomo, clavo, jengibre, azúcar y un tablero de ajedrez.","steps":["Machacad un poco el cardamomo y el clavo y hervidlos con agua, canela y jengibre durante 5 minutos.","Añadid el té negro y la leche, dejad que suba y colad. Endulzad al gusto.","El ajedrez nació de un juego indio llamado chaturanga: jugad una partida (o tres, al mejor de tres).","El que pierda prepara el chai la próxima vez."]}},
+ { slug:"diciembre", name:"Diciembre", country:"Suecia", bg:"#FFDDE1", accent:"#E0123C", hot:"#1FAA59",
+   story:{ title:"Santa Lucía, luz en el invierno", body:[
+    "En diciembre, en Suecia apenas hay luz: en Estocolmo el sol sale solo unas seis horas, y en el norte casi no llega a salir.",
+    "Por eso el 13 de diciembre se celebra Santa Lucía, la fiesta de la luz. Muy temprano, una chica vestida de blanco, con un fajín rojo y una corona de velas, encabeza una procesión cantando.",
+    "Ese día se toman lussekatter, unos bollos de azafrán con forma de S y pasas, acompañados de café o leche caliente. Colegios, pueblos y familias hacen su propia procesión."
+   ]},
+   quiz:[
+    {q:"¿Qué lleva Lucía en la cabeza?", o:["Una corona de velas","Un gorro de lana","Flores"], a:0, why:"Hoy casi siempre son velas eléctricas."},
+    {q:"¿Con qué se hacen los lussekatter?", o:["Azafrán","Chocolate","Fresa"], a:0, why:"El azafrán les da su color amarillo."},
+    {q:"¿Qué inventó el sueco Alfred Nobel?", o:["La dinamita","El teléfono","La bombilla"], a:0, why:"Con su fortuna creó los Premios Nobel."},
+    {q:"¿De qué colores es la bandera sueca?", o:["Azul y amarillo","Rojo y blanco","Verde y blanco"], a:0, why:"Azul con una cruz amarilla."},
+    {q:"¿Quién creó a Pippi Calzaslargas?", o:["Astrid Lindgren","Los hermanos Grimm","Hans Christian Andersen"], a:0, why:"Andersen era danés, no sueco."}
+   ],
+   challenge:{"title":"Fika navideño y balance del año","need":"Necesitáis: zumo de uva o de manzana, canela, clavo, piel de naranja, harina, mantequilla, azúcar, miel y jengibre molido.","steps":["Haced galletas de jengibre, las pepparkakor: buscad una receta sencilla y cortad formas de estrella o corazón.","Calentad el zumo a fuego lento con las especias y la piel de naranja: es una versión sin alcohol del glögg.","Dicen que si pones una pepparkaka en la palma, pides un deseo y se rompe en tres trozos al darle un golpe, se cumple.","Encended velas, apagad la luz y haced balance del año: el mejor país, la mejor receta, la mejor película y el mejor reto."]}}
+];
+
+const $ = (id) => document.getElementById(id);
+const nav = $("months");
+MONTHS.forEach((m) => {
+  const a = document.createElement("a");
+  a.href = "#" + m.slug;
+  a.textContent = m.name;
+  a.dataset.slug = m.slug;
+  nav.appendChild(a);
+});
+
+function store(key, val) {
+  try {
+    if (val === undefined) return localStorage.getItem(key);
+    if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, val);
+  } catch (e) { return null; }
+}
+
+function pickIndex() {
+  const h = (location.hash || "").replace("#", "");
+  const i = MONTHS.findIndex((m) => m.slug === h);
+  if (i >= 0) return i;
+  const now = new Date();
+  return now.getFullYear() === 2027 ? now.getMonth() : 0;
+}
+
+let current = 0;
+
+function renderQuiz(m) {
+  const ol = $("quiz");
+  ol.innerHTML = "";
+  let answered = 0, right = 0;
+  const update = () => {
+    $("score").textContent = answered === m.quiz.length
+      ? "Resultado: " + right + " de " + m.quiz.length + (right === m.quiz.length ? ". ¡Pleno!" : ".")
+      : "";
+  };
+  m.quiz.forEach((item, qi) => {
+    const li = document.createElement("li");
+    li.className = "q";
+    const t = document.createElement("div");
+    t.className = "qt";
+    t.textContent = (qi + 1) + ". " + item.q;
+    const opts = document.createElement("div");
+    opts.className = "opts";
+    const why = document.createElement("p");
+    why.className = "why";
+    why.hidden = true;
+    const order = item.o.map((_, k) => k).sort(() => Math.random() - 0.5);
+    order.forEach((oi) => {
+      const label = item.o[oi];
+      const b = document.createElement("button");
+      b.dataset.k = oi;
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", () => {
+        opts.querySelectorAll("button").forEach((x) => {
+          x.disabled = true;
+          if (Number(x.dataset.k) === item.a) x.classList.add("is-right");
+        });
+        if (oi !== item.a) b.classList.add("is-wrong");
+        answered++;
+        if (oi === item.a) right++;
+        why.textContent = (oi === item.a ? "¡Correcto! " : "Era «" + item.o[item.a] + "». ") + item.why;
+        why.hidden = false;
+        update();
+      });
+      opts.appendChild(b);
+    });
+    li.append(t, opts, why);
+    ol.appendChild(li);
+  });
+  update();
+}
+
+function render() {
+  const i = pickIndex();
+  current = i;
+  const m = MONTHS[i];
+  const root = document.documentElement.style;
+  root.setProperty("--bg", m.bg);
+  root.setProperty("--accent", m.accent);
+  root.setProperty("--hot", m.hot);
+  nav.querySelectorAll("a").forEach((a) => {
+    if (a.dataset.slug === m.slug) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  const full = m.country === "EE. UU." ? "Estados Unidos" : m.country;
+  $("num").textContent = String(i + 1).padStart(2, "0");
+  $("country").textContent = m.country;
+  $("sub").textContent = m.name + " · este mes viajamos a " + full;
+  $("storyTitle").textContent = m.story.title;
+  const sb = $("storyBody");
+  sb.innerHTML = "";
+  m.story.body.forEach((para) => {
+    const p = document.createElement("p");
+    p.textContent = para;
+    p.style.marginTop = sb.children.length ? "12px" : "0";
+    sb.appendChild(p);
+  });
+  $("quizCountry").textContent = full;
+  renderQuiz(m);
+  $("chTitle").textContent = m.challenge.title;
+  $("chNeed").textContent = m.challenge.need;
+  const st = $("chSteps");
+  st.innerHTML = "";
+  m.challenge.steps.forEach((s) => {
+    const li = document.createElement("li");
+    li.textContent = s;
+    st.appendChild(li);
+  });
+  $("chDone").checked = store("reto-" + m.slug) === "1";
+}
+
+$("reset").addEventListener("click", () => renderQuiz(MONTHS[current]));
+$("chDone").addEventListener("change", (e) => store("reto-" + MONTHS[current].slug, e.target.checked ? "1" : null));
+window.addEventListener("hashchange", render);
+render();
+</script>
